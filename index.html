@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>泰語清濁音與聲調聽辨學習平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="#home">泰語發音聽辨平台</a>
+    <button id="menuBtn" class="menu-btn" aria-label="開啟選單">☰</button>
+    <div id="navLinks" class="nav-links">
+      <a href="#home">首頁</a><a href="#login">登入</a><a href="#minimal">清濁音練習</a><a href="#tones">聲調練習</a><a href="#records">紀錄</a><a href="#faq">說明</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero section">
+  <div class="hero-text">
+    <p class="eyebrow">給台灣學習者的泰語發音練習</p>
+    <h1>泰語清濁音與聲調聽辨學習平台</h1>
+    <p>這個版本加入了簡易登入、練習紀錄、CSV 匯出，以及 AI / TTS 語音合成播放。題目播放時不會顯示答案，適合學生做聽辨練習。</p>
+    <div class="hero-actions"><a class="btn primary" href="#login">先登入</a><a class="btn secondary" href="#minimal">開始練習</a></div>
+  </div>
+  <div class="hero-card">
+    <h2>語音設定</h2>
+    <div class="voice-panel">
+      <label for="voiceSelect">語音選擇</label>
+      <select id="voiceSelect"><option value="">正在載入語音...</option></select>
+      <label for="voiceStyle">聲音風格</label>
+      <select id="voiceStyle"><option value="standard">標準</option><option value="male">偏低男聲風格</option><option value="female">偏高女聲風格</option></select>
+      <small>男聲是否可用取決於學生的裝置與瀏覽器。偏低男聲風格會用較低音高模擬。</small>
+    </div>
+  </div>
+</section>
+
+<section id="login" class="section">
+  <div class="section-title"><p class="eyebrow">Login</p><h2>學生登入</h2><p>請輸入學生姓名或代號。紀錄會儲存在這台裝置的瀏覽器中。</p></div>
+  <div class="login-card">
+    <label for="studentName">學生姓名 / 代號</label>
+    <input id="studentName" type="text" placeholder="例如：Mina、A01、王小明" />
+    <button id="loginBtn" class="btn primary">登入 / 切換學生</button>
+    <p id="loginStatus" class="login-status"></p>
+  </div>
+</section>
+
+<section id="learn" class="section">
+  <div class="section-title"><p class="eyebrow">Learn</p><h2>學習說明</h2></div>
+  <div class="learn-grid">
+    <article class="card"><h3>子音清濁與不送氣音</h3><p><strong>บ、ด</strong> 是濁音，發音時聲帶會震動。<strong>ป、ต</strong> 是不送氣清音，氣流不強，但聲帶不震動。</p></article>
+    <article class="card"><h3>聲調聽辨</h3><p>低聲整體偏低，降聲會從較高的位置往下降，升聲則會從較低的位置往上升。</p><div class="tone-grid"><span>中聲 ─</span><span>低聲 ▁</span><span>降聲 ↘</span><span>升聲 ↗</span></div></article>
+  </div>
+  <div class="notice"><strong>提醒：</strong>AI 語音適合初步練習，但正式教學仍建議搭配老師或母語者確認。</div>
+</section>
+
+<section id="minimal" class="section">
+  <div class="section-title"><p class="eyebrow">Minimal Pairs｜ความก้องของพยัญชนะ</p><h2>清濁音與相近子音聽辨</h2><p>題目播放不會顯示答案。作答後可播放正確單字。</p></div>
+  <div class="toolbar"><label for="minimalFilter">選擇題組</label><select id="minimalFilter"></select><button id="minimalShuffle" class="btn small secondary">隨機排序</button></div>
+  <div id="minimalCount" class="stats"></div><div id="minimalQuestions" class="question-list"></div>
+</section>
+
+<section id="tones" class="section">
+  <div class="section-title"><p class="eyebrow">Tone Discrimination｜แยกวรรณยุกต์</p><h2>泰語聲調聽辨</h2><p>請注意低聲、降聲、升聲與中聲的音高走向。</p></div>
+  <div class="toolbar"><label for="toneFilter">選擇題組</label><select id="toneFilter"></select><button id="toneShuffle" class="btn small secondary">隨機排序</button></div>
+  <div id="toneCount" class="stats"></div><div id="toneQuestions" class="question-list"></div>
+</section>
+
+<section id="records" class="section">
+  <div class="section-title"><p class="eyebrow">Records</p><h2>練習紀錄</h2><p>可查看目前學生的練習次數、練習字詞與答題結果，並匯出 CSV。</p></div>
+  <div class="progress-grid">
+    <article class="card"><h3>目前學生紀錄</h3><div id="progressBox"></div><button id="exportCsvBtn" class="btn small primary">匯出 CSV</button><button id="resetBtn" class="btn small danger">清除目前學生紀錄</button></article>
+    <article class="card"><h3>最近練習明細</h3><div id="recordList"></div></article>
+  </div>
+</section>
+
+<section id="faq" class="section"><div class="section-title"><p class="eyebrow">FAQ</p><h2>功能說明</h2></div><div id="faqList" class="faq-list"></div></section>
+</main>
+<footer><p>泰語清濁音與聲調聽辨學習平台｜AI TTS + 簡易登入版本</p></footer>
+<script src="js/script.js"></script>
+</body>
+</html>
